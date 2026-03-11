@@ -1,0 +1,116 @@
+════════════════════════════════════════════════════════════
+  REPORTE DE EVALUACIÓN — RobotArmRL (DDPG)
+════════════════════════════════════════════════════════════
+
+CONFIGURACIÓN DEL EXPERIMENTO
+────────────────────────────────────────────────────────────
+  Algoritmo:                    DDPG (Deep Deterministic Policy Gradient)
+  Framework:                    PyTorch
+  Entorno:                      Brazo robótico 2D, 2 articulaciones
+  Longitudes de segmentos:      [1.0, 1.0]
+  Umbral de éxito:              0.05 unidades
+  Máx. pasos por episodio:      200
+  Episodios de evaluación:      10
+
+HIPERPARÁMETROS DEL AGENTE
+────────────────────────────────────────────────────────────
+  Actor learning rate:          0.0001
+  Critic learning rate:         0.001
+  Factor de descuento (γ):      0.99
+  Soft update (τ):              0.005
+  Capas ocultas:                2 × 256 neuronas (ReLU)
+  Replay buffer:                1,000,000 transiciones
+  Batch size:                   128
+  Ruido OU (θ/σ):               0.15/0.2
+
+ANÁLISIS DE ENTRENAMIENTO
+────────────────────────────────────────────────────────────
+  Episodios totales:            500
+  Recompensa (primeros 50 ep):    -155.13
+  Recompensa (últimos 50 ep):     -20.07
+  Mejora de recompensa:         +135.05 (+87.1%)
+  Distancia (primeros 50 ep):     0.7048
+  Distancia (últimos 50 ep):      0.1417
+  Reducción de distancia:       0.5631 (79.9%)
+
+RESULTADOS DE EVALUACIÓN (sin ruido de exploración)
+────────────────────────────────────────────────────────────
+  Tasa de éxito:                60% (6/10)
+  Recompensa media:             -7.02 ± 23.23
+  Distancia final media:        0.0837 ± 0.0843
+  Pasos promedio:               92.6 ± 87.7
+
+  Detalle por episodio:
+  Ep        Reward   Dist Final   Min Dist   Pasos  Resultado
+  ───── ────────── ──────────── ────────── ─────── ──────────
+  1          11.17       0.0495     0.0495      22      ÉXITO
+  2         -46.30       0.2699     0.1722     200      FALLO
+  3         -23.12       0.0539     0.0536     200      FALLO
+  4          16.70       0.0171     0.0171      17      ÉXITO
+  5           7.72       0.0262     0.0262      24      ÉXITO
+  6          14.05       0.0251     0.0251      16      ÉXITO
+  7         -22.53       0.0874     0.0874     200      FALLO
+  8         -43.77       0.2236     0.1676     200      FALLO
+  9           9.11       0.0490     0.0490      24      ÉXITO
+  10          6.74       0.0354     0.0354      23      ÉXITO
+
+ANÁLISIS DEL COMPORTAMIENTO DEL AGENTE
+────────────────────────────────────────────────────────────
+
+  Episodios exitosos (6):
+    - Pasos promedio para alcanzar objetivo: 21.0
+    - Recompensa promedio: 10.91
+    - El agente logra converger al objetivo en 21 pasos
+      promedio, lo que indica que ha aprendido una política funcional
+      para navegar hacia posiciones objetivo cercanas.
+
+  Episodios fallidos (4):
+    - Distancia mínima promedio alcanzada: 0.1202
+    - Distancia final promedio: 0.1587
+    - 2 episodio(s) fallido(s) se acercaron a menos de 0.15
+      unidades del objetivo, lo que sugiere que el agente tiene la
+      dirección correcta pero le falta precisión fina.
+
+OBSERVACIONES E INSIGHTS
+────────────────────────────────────────────────────────────
+
+  1. REPRESENTACIÓN DEL ESTADO: La observación incluye tanto los ángulos
+     crudos como sus representaciones trigonométricas (sin/cos), lo que
+     elimina la discontinuidad en ±π y facilita el aprendizaje. Además,
+     incluir el vector diferencia (target - end_effector) proporciona
+     una señal directa de dirección.
+
+  2. REWARD SHAPING: El sistema de recompensa combina cuatro componentes:
+     distancia negativa (señal global), progreso (señal de gradiente),
+     penalización temporal (incentiva velocidad) y bonus por éxito
+     (objetivo discreto). Esta combinación guía el aprendizaje mejor
+     que una recompensa escasa (sparse reward).
+
+  3. EXPLORACIÓN: El ruido Ornstein-Uhlenbeck genera exploración
+     temporalmente correlacionada, produciendo movimientos suaves
+     más naturales para un brazo robótico. El decaimiento gradual
+     (0.9995) permite transicionar de exploración a explotación.
+
+  4. ESTABILIDAD: El gradient clipping (max_norm=1.0) y las target
+     networks con soft update (τ=0.005) previenen divergencias
+     durante el entrenamiento, un problema común en RL off-policy.
+
+  5. LIMITACIONES OBSERVADAS:
+     - El brazo tiene dificultad con targets que requieren configuraciones
+       cercanas a los límites del espacio de trabajo (radio > 0.9 * L_total).
+     - La política puede oscilar cerca del objetivo si la acción_scale
+       es demasiado grande en relación al umbral de éxito.
+
+RECOMENDACIONES PARA MEJORAR
+────────────────────────────────────────────────────────────
+
+  1. Aumentar episodios de entrenamiento a 1000-2000 para mayor convergencia.
+  2. Implementar TD3 (Twin Delayed DDPG) para reducir sobreestimación del Q.
+  3. Añadir curriculum learning: empezar con targets cercanos y aumentar
+     gradualmente la dificultad.
+  4. Probar Hindsight Experience Replay (HER) para aprender de episodios
+     fallidos redefiniendo el objetivo a la posición alcanzada.
+  5. Experimentar con action_scale adaptativo que disminuya al acercarse
+     al objetivo para mayor precisión final.
+
+════════════════════════════════════════════════════════════

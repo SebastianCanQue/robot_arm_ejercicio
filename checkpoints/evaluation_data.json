@@ -1,0 +1,117 @@
+{
+  "config": {
+    "arm_lengths": [
+      1.0,
+      1.0
+    ],
+    "max_steps": 200,
+    "target_threshold": 0.05,
+    "action_scale": 0.1,
+    "actor_lr": 0.0001,
+    "critic_lr": 0.001,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "hidden_dim": 256,
+    "buffer_size": 1000000,
+    "batch_size": 128,
+    "ou_mu": 0.0,
+    "ou_theta": 0.15,
+    "ou_sigma": 0.2,
+    "noise_decay": 0.9995,
+    "num_episodes": 500,
+    "log_interval": 10,
+    "warmup_steps": 1000,
+    "checkpoint_dir": "checkpoints",
+    "eval_episodes": 10
+  },
+  "summary": {
+    "success_rate": 60.0,
+    "mean_reward": -7.024325766995561,
+    "std_reward": 23.23031579030167,
+    "mean_distance": 0.08372300863265991,
+    "std_distance": 0.08427489273324197,
+    "mean_steps": 92.6
+  },
+  "episodes": [
+    {
+      "episode": 1,
+      "reward": 11.168431321829559,
+      "final_distance": 0.04947100207209587,
+      "steps": 22,
+      "reached": true,
+      "min_distance": 0.04947100207209587
+    },
+    {
+      "episode": 2,
+      "reward": -46.29552103579042,
+      "final_distance": 0.26991328597068787,
+      "steps": 200,
+      "reached": false,
+      "min_distance": 0.17220552265644073
+    },
+    {
+      "episode": 3,
+      "reward": -23.123057678341958,
+      "final_distance": 0.05391106754541397,
+      "steps": 200,
+      "reached": false,
+      "min_distance": 0.05362017825245857
+    },
+    {
+      "episode": 4,
+      "reward": 16.697473935708405,
+      "final_distance": 0.017145400866866112,
+      "steps": 17,
+      "reached": true,
+      "min_distance": 0.017145400866866112
+    },
+    {
+      "episode": 5,
+      "reward": 7.715481285229329,
+      "final_distance": 0.026244068518280983,
+      "steps": 24,
+      "reached": true,
+      "min_distance": 0.026244068518280983
+    },
+    {
+      "episode": 6,
+      "reward": 14.045257080495357,
+      "final_distance": 0.02513301372528076,
+      "steps": 16,
+      "reached": true,
+      "min_distance": 0.02513301372528076
+    },
+    {
+      "episode": 7,
+      "reward": -22.528636574745235,
+      "final_distance": 0.08741205930709839,
+      "steps": 200,
+      "reached": false,
+      "min_distance": 0.08741191029548645
+    },
+    {
+      "episode": 8,
+      "reward": -43.76881191134452,
+      "final_distance": 0.2236151248216629,
+      "steps": 200,
+      "reached": false,
+      "min_distance": 0.16755281388759613
+    },
+    {
+      "episode": 9,
+      "reward": 9.10639944136143,
+      "final_distance": 0.04896143451333046,
+      "steps": 24,
+      "reached": true,
+      "min_distance": 0.04896143451333046
+    },
+    {
+      "episode": 10,
+      "reward": 6.739726465642456,
+      "final_distance": 0.035423628985881805,
+      "steps": 23,
+      "reached": true,
+      "min_distance": 0.035423628985881805
+    }
+  ]
+}
